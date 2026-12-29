@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN" data-grow-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UZs4yKchSZC9JjNsd/+FM107lpqr6QUzN0upOHkvxEM='; connect-src 'self' https://codex-resets.com; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+    <title>Codex Reset · 重置预测</title>
+    <noscript><style>.tools, #hero, #board, grow-dialog {display:none!important}</style></noscript>
+    <meta name="description" content="查看下一次 Codex 额度重置的排期、历史推算与公告原帖。统一使用北京时间 UTC+8，区分常规重置与备用额度。">
+    <script>
+      try {
+        const theme=localStorage.getItem('codex-reset:theme')
+        if (theme==='dark'||theme==='light') document.documentElement.dataset.growTheme=theme
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./mark.svg">
+    <link id="grow-ui-tokens" rel="stylesheet" href="./assets/style-GXKIOXLG.css">
+    <script type="module" src="./assets/app-7N3FYNCZ.js"></script>
+  </head>
+  <body>
+    <header class="page">
+      <grow-stack row gap="11" class="brand">
+        <img src="./mark.svg" alt="" width="36" height="36">
+        <h1><span lang="en">Codex Reset</span><span>重置预测</span></h1>
+      </grow-stack>
+      <grow-stack row gap="5" class="tools">
+        <span class="sync"><i></i><span><span id="sync-prefix"></span><span id="sync-text">同步中</span></span></span>
+        <grow-button variant="ghost" shape="circle" id="refresh" title="刷新数据" aria-label="刷新数据">
+          <grow-icon name="replay" size="19"></grow-icon>
+        </grow-button>
+        <span class="separator"></span>
+        <grow-button variant="ghost" shape="circle" id="theme" title="切换深色" aria-label="切换深色">
+          <grow-icon name="moon" size="20" animated></grow-icon>
+        </grow-button>
+      </grow-stack>
+    </header>
+    <main class="page">
+      <noscript>
+        此页需要 JavaScript 才能读取最新排期。可直接查看
+        <a href="https://codex-resets.com/zh-CN">Codex Resets</a>。
+      </noscript>
+      <grow-stack row gap="10" id="notice" role="status" hidden>
+        <grow-icon name="info" size="18"></grow-icon>
+        <span></span>
+      </grow-stack>
+      <grow-card id="hero" data-state="loading" aria-labelledby="next-label">
+        <div id="field" aria-hidden="true"></div>
+        <div class="statement">
+          <grow-stack row wrap gap="12" class="eyebrow">
+            <h2 id="next-label">下次常规重置</h2>
+            <grow-badge id="phase"><i></i><span>正在同步</span></grow-badge>
+          </grow-stack>
+          <div class="answer" id="answer"></div>
+          <grow-stack row gap="8" class="detail">
+            <grow-icon name="calendar" size="18"></grow-icon><span id="detail"></span>
+          </grow-stack>
+          <div id="evidence"></div>
+        </div>
+        <div class="sky">
+          <div class="dial">
+            <div id="orbit" aria-hidden="true"></div>
+            <div class="readout">
+              <span id="dial-label">正在同步</span>
+              <grow-countdown id="deadline" aria-label="剩余时间"></grow-countdown>
+              <span id="reading" hidden></span>
+              <span id="dial-note"></span>
+            </div>
+          </div>
+        </div>
+      </grow-card>
+      <grow-grid id="board" gap="22" aria-busy="true">
+        <grow-card class="panel" id="history" aria-labelledby="history-label">
+          <grow-stack row spread gap="12" wrap class="section-heading">
+            <h2 id="history-label">重置记录</h2>
+            <grow-segmented label="重置类型" value="all" id="filter">
+              <grow-option value="all">全部</grow-option>
+              <grow-option value="regular">常规</grow-option>
+              <grow-option value="banked">备用</grow-option>
+            </grow-segmented>
+          </grow-stack>
+          <ol id="records"></ol>
+          <p id="no-records" hidden></p>
+          <grow-stack row spread gap="12" class="pages">
+            <span id="total"></span>
+            <grow-pagination id="pages" page-size="4" page="1" compact hide-range label="重置记录分页"></grow-pagination>
+          </grow-stack>
+        </grow-card>
+        <grow-card class="panel" id="patterns" aria-labelledby="patterns-label">
+          <grow-stack row wrap spread gap="12" class="section-heading">
+            <h2 id="patterns-label">历史规律</h2>
+            <grow-segmented label="统计维度" value="hour" id="metric">
+              <grow-option value="hour">时段</grow-option>
+              <grow-option value="gap">间隔</grow-option>
+            </grow-segmented>
+          </grow-stack>
+          <div id="insight">
+            <p id="measure"></p>
+            <strong id="value"></strong>
+            <div id="chart" role="img" aria-label="重置历史分布"></div>
+            <p id="caption"></p>
+          </div>
+          <grow-stack row wrap spread gap="8" class="method">
+            <span id="chart-context">仅统计常规重置</span>
+            <grow-button id="about" variant="link"><grow-icon name="info" size="15"></grow-icon>预测说明</grow-button>
+          </grow-stack>
+        </grow-card>
+      </grow-grid>
+      <p class="sr-only" role="status" id="announcement"></p>
+      <grow-dialog id="post" heading="重置公告">
+        <grow-stack gap="15" class="post-content">
+          <grow-stack row gap="8" wrap class="post-meta">
+            <strong></strong><time></time>
+          </grow-stack>
+          <p dir="auto"></p>
+          <small></small>
+          <small>数据来自 <a href="https://codex-resets.com/" target="_blank" rel="noopener noreferrer">Codex Resets</a></small>
+        </grow-stack>
+        <grow-button slot="footer" id="post-link" target="_blank" variant="secondary">
+          查看原帖<grow-icon name="external-link" size="16"></grow-icon>
+        </grow-button>
+      </grow-dialog>
+      <grow-dialog id="method" heading="我们如何预测重置？">
+        <div class="method-body">
+          <p id="reason"></p>
+          <h3>先看公告</h3>
+          <p>排期来自 <a href="https://codex-resets.com/" target="_blank" rel="noopener noreferrer">Codex Resets</a> 整理的公开消息。最晚时间是公告窗口的上限，重置可能提前，也可能延迟。只有收到执行记录才算已重置。</p>
+          <h3>再看预警</h3>
+          <p>没有排期时，优先展示数据源仍有效的 AI 预警。如果有百分比，它来自数据源，表示预警所指时间窗内的估计概率。信号过期不代表额度重置。</p>
+          <h3>最后参考历史</h3>
+          <p>取最近 30 个完整的常规重置间隔，筛出比本轮已等待时间更长的样本。把第 25 和第 75 百分位分别加到上次重置时间，显示所覆盖的北京时间日期。可比样本少于 8 个时不作推算。</p>
+          <p id="comparison" hidden></p>
+          <p>这段日期只是相似等待的历史范围，不代表未来的命中概率。间隔按实际经过的小时数计算，一天按 24 小时计。</p>
+          <h3>两类记录有什么不同？</h3>
+          <p>常规重置会更新使用额度，备用额度可留待手动兑换。备用额度不参与常规推算。记录时间取公告或首次观测时间，个人到账情况以账户为准。</p>
+          <p id="last-sync"></p>
+          <grow-button variant="link" href="https://codex-resets.com/api/docs" target="_blank">查看 Codex Resets 接口说明<grow-icon name="external-link" size="15"></grow-icon></grow-button>
+        </div>
+      </grow-dialog>
+    </main>
+    <footer class="page">
+      <span>数据来自 <a href="https://codex-resets.com/" target="_blank" rel="noopener noreferrer">Codex Resets<grow-icon name="diagonal" size="14"></grow-icon></a></span>
+      <span>北京时间 UTC+8 <i>·</i> 非 OpenAI 官方服务</span>
+    </footer>
+  </body>
+</html>
