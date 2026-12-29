@@ -1,0 +1,30 @@
+{
+  "name": "codex-reset",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "查看 Codex 公开重置排期、历史推算及相关博文，统一使用北京时间。",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:release": "node scripts/build.mjs --snapshot",
+    "deploy": "node scripts/deploy.mjs",
+    "dev": "node scripts/build.mjs --serve",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "test:live": "node test/live.mjs",
+    "check": "npm test && npm run build && npm run test:browser"
+  },
+  "dependencies": {
+    "grow-icons": "https://zhou1eezzz.github.io/grow-ui/grow-icons-1.0.0.tgz",
+    "grow-ui": "https://zhou1eezzz.github.io/grow-ui/grow-ui-1.0.0.tgz"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

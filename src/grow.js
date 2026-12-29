@@ -1,0 +1,25 @@
+import 'grow-ui/register/button'
+import 'grow-ui/register/card'
+import 'grow-ui/register/grid'
+import 'grow-ui/register/stack'
+import 'grow-ui/register/badge'
+import 'grow-ui/register/segmented'
+import 'grow-ui/register/countdown'
+import 'grow-ui/register/dialog'
+import 'grow-ui/register/pagination'
+import { GrowIcon } from 'grow-ui/register/icon'
+import calendar from 'grow-icons/calendar'
+import external from 'grow-icons/external-link'
+import clock from 'grow-icons/clock'
+import info from 'grow-icons/info'
+import history from 'grow-icons/history'
+import quote from 'grow-icons/quote'
+import gift from 'grow-icons/gift'
+import wifiOff from 'grow-icons/wifi-off'
+import hourglass from 'grow-icons/hourglass'
+import timer from 'grow-icons/timer'
+export { setTheme, getTheme, resolvedTheme } from 'grow-ui/theme'
+
+for (const icon of [calendar, external, clock, info, history, quote, gift, wifiOff, hourglass, timer]) {
+  GrowIcon.register({ [icon.name]: icon.paths }, { [icon.name]: icon.motion })
+}
